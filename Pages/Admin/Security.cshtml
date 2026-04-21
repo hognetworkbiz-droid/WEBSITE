@@ -1,0 +1,26 @@
+@page
+@model HOGNetwork.Pages.Admin.SecurityModel
+@{
+    ViewData["Title"] = "Security";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Change Admin Credentials</h1>
+        <form method="post">
+            <label>Current Email</label>
+            <input asp-for="CurrentEmail" />
+            <label>New Email</label>
+            <input asp-for="NewEmail" />
+            <label>New Password</label>
+            <input asp-for="NewPassword" type="password" />
+            <button class="button button-primary" type="submit">Update Credentials</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

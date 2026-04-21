@@ -1,0 +1,60 @@
+@page
+@model HOGNetwork.Pages.Admin.VouchersModel
+@{
+    ViewData["Title"] = "Vouchers";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Voucher Manager</h1>
+        <form method="post">
+            <label>Select Plan</label>
+            <select asp-for="SelectedPlanId" asp-items="Model.PlanOptions"></select>
+            <label>Voucher Codes (one code per line)</label>
+            <textarea asp-for="VoucherCodes"></textarea>
+            <button class="button button-primary" type="submit">Add Vouchers</button>
+        </form>
+        <form method="post" asp-page-handler="SyncFromController" class="sync-form">
+            <button class="button button-secondary" type="submit">Sync vouchers from controller</button>
+        </form>
+
+        <div class="table-card">
+            <h2>Available Vouchers</h2>
+            <p>Total: @Model.TotalCount | Used: @Model.UsedCount | Available: @Model.AvailableCount</p>
+            @if (Model.Vouchers.Any())
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Plan</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var voucher in Model.Vouchers)
+                        {
+                            <tr>
+                                <td>@voucher.Code</td>
+                                <td>@voucher.DataPlan?.Name</td>
+                                <td>@(voucher.IsUsed ? "Used" : "Available")</td>
+                                <td>@voucher.CreatedAt.ToLocalTime().ToString("g")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No vouchers stored yet.</p>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

@@ -1,0 +1,21 @@
+@page
+@model HOGNetwork.Pages.CheckVoucherModel
+@{
+    ViewData["Title"] = "Check Voucher Balance";
+}
+<div class="page-shell">
+    <div class="content">
+        <div class="hero-panel">
+            <h1>Check Voucher Balance</h1>
+            <form method="post">
+                <label>Voucher Code</label>
+                <input asp-for="VoucherCode" />
+                <button class="button button-primary" type="submit">Check Voucher</button>
+            </form>
+            @if (!string.IsNullOrEmpty(Model.StatusMessage))
+            {
+                <div class="alert-box">@Model.StatusMessage</div>
+            }
+        </div>
+    </div>
+</div>

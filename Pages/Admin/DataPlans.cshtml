@@ -1,0 +1,68 @@
+@page
+@model HOGNetwork.Pages.Admin.DataPlansModel
+@{
+    ViewData["Title"] = "Data Plans";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Data Plans</h1>
+        <form method="post">
+            <label>Plan Name</label>
+            <input asp-for="NewPlan.Name" />
+            <label>Current Price</label>
+            <input asp-for="NewPlan.Price" />
+            <label>Discount Price</label>
+            <input asp-for="NewPlan.DiscountPrice" />
+            <label>Validity</label>
+            <input asp-for="NewPlan.Validity" />
+            <label>Upload Speed</label>
+            <input asp-for="NewPlan.UploadSpeed" />
+            <label>Download Speed</label>
+            <input asp-for="NewPlan.DownloadSpeed" />
+            <label>Devices</label>
+            <input asp-for="NewPlan.DeviceCount" />
+            <label>Payment Link</label>
+            <input asp-for="NewPlan.PaymentLink" />
+            <label>Controller Plan Id</label>
+            <input asp-for="NewPlan.ControllerPlanId" />
+            <button class="button button-primary" type="submit">Add Data Plan</button>
+        </form>
+
+        <div class="table-card">
+            <h2>Current Data Plans</h2>
+            @if (Model.DataPlans.Any())
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Validity</th>
+                            <th>Speed</th>
+                            <th>Devices</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var plan in Model.DataPlans)
+                        {
+                            <tr>
+                                <td>@plan.Name</td>
+                                <td>₦@plan.Price</td>
+                                <td>@plan.Validity</td>
+                                <td>@plan.UploadSpeed / @plan.DownloadSpeed</td>
+                                <td>@plan.DeviceCount</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No data plans found.</p>
+            }
+        </div>
+    </div>
+</div>

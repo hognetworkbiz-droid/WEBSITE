@@ -1,0 +1,74 @@
+@page
+@model HOGNetwork.Pages.IndexModel
+@{
+    ViewData["Title"] = "HOG Network Home";
+}
+<div class="hero-panel">
+    <h1>@Model.Settings?.SiteName</h1>
+    <p>@Model.Settings?.ManualNotificationText</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="@Model.Settings?.WifiConnectUrl">Connect to Wi-Fi</a>
+        <a class="button button-secondary" asp-page="/Payment/Checkout">Pay with Card</a>
+        <a class="button button-secondary" asp-page="/CheckVoucher">Check Voucher</a>
+    </div>
+</div>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <h2>Available Data Plans</h2>
+        @if (Model.DataPlans.Any())
+        {
+            <div class="plan-list">
+                @foreach (var plan in Model.DataPlans)
+                {
+                    <div class="plan-card">
+                        <h3>@plan.Name</h3>
+                        <p><strong>Price:</strong> ₦@plan.Price</p>
+                        @if (plan.DiscountPrice.HasValue)
+                        {
+                            <p><strong>Discount:</strong> ₦@plan.DiscountPrice</p>
+                        }
+                        <p><strong>Validity:</strong> @plan.Validity</p>
+                        <p><strong>Upload:</strong> @plan.UploadSpeed • <strong>Download:</strong> @plan.DownloadSpeed</p>
+                        <p><strong>Devices:</strong> @plan.DeviceCount</p>
+                        <div class="plan-actions">
+                            <form method="post" asp-page-handler="RequestVoucher">
+                                <input type="hidden" name="planId" value="@plan.Id" />
+                                <button class="button button-primary">Request Voucher</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No data plans available yet.</p>
+        }
+    </div>
+
+    <div class="feature-card">
+        <h2>Admin Notifications</h2>
+        @if (Model.Notifications.Any())
+        {
+            <ul class="notification-list">
+                @foreach (var item in Model.Notifications)
+                {
+                    <li>
+                        <strong>@item.Title</strong>
+                        <p>@item.Message</p>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No active notifications.</p>
+        }
+    </div>
+</section>
+
+@if (!string.IsNullOrEmpty(Model.ControllerMessage))
+{
+    <div class="alert-box">@Model.ControllerMessage</div>
+}

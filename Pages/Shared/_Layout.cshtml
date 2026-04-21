@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HOG Network</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <a asp-page="/Index">HOG Network</a>
+        </div>
+        <nav class="top-nav">
+            <a asp-page="/Index">Home</a>
+            <a asp-page="/Payment/Checkout">Pay with Card</a>
+            <a asp-page="/CheckVoucher">Check Voucher</a>
+            <a asp-page="/Account/Login">Sign In</a>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-page="/Account/Logout">Sign Out</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-page="/Admin/Index">Admin</a>
+            }
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="content">
+            @RenderBody()
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© @DateTime.UtcNow.Year HOG Network. Built with ASP.NET Core.</p>
+    </footer>
+</body>
+</html>

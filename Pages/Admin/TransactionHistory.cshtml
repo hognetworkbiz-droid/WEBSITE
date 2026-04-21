@@ -1,0 +1,52 @@
+@page
+@model HOGNetwork.Pages.Admin.TransactionHistoryModel
+@{
+    ViewData["Title"] = "Transaction History";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Transaction History</h1>
+        <form method="post" asp-page-handler="SyncPaystack" class="sync-form">
+            <button class="button button-secondary" type="submit">Sync Paystack</button>
+        </form>
+        <div class="table-card">
+            @if (Model.Transactions.Any())
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Email</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tx in Model.Transactions)
+                        {
+                            <tr>
+                                <td>@tx.Reference</td>
+                                <td>@tx.Email</td>
+                                <td>₦@tx.Amount</td>
+                                <td>@tx.Status</td>
+                                <td>@tx.CreatedAt.ToLocalTime().ToString("g")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No transactions found.</p>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

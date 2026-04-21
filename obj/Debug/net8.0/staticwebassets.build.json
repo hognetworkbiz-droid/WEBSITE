@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "Xrs/iSAjHFJBJOFqynrKfSFjIev1XqA6kZ9AY6tyqwQ=",
+  "Source": "HOGNetwork",
+  "BasePath": "_content/HOGNetwork",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "HOGNetwork\\wwwroot",
+      "Source": "HOGNetwork",
+      "ContentRoot": "C:\\workspace\\HOGNetwork\\wwwroot\\",
+      "BasePath": "_content/HOGNetwork",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\workspace\\HOGNetwork\\wwwroot\\css\\site.css",
+      "SourceId": "HOGNetwork",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\workspace\\HOGNetwork\\wwwroot\\",
+      "BasePath": "_content/HOGNetwork",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\workspace\\HOGNetwork\\wwwroot\\images\\logo.svg",
+      "SourceId": "HOGNetwork",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\workspace\\HOGNetwork\\wwwroot\\",
+      "BasePath": "_content/HOGNetwork",
+      "RelativePath": "images/logo.svg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\logo.svg"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\workspace\\HOGNetwork\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\workspace\\HOGNetwork\\wwwroot\\images\\logo.svg",
+      "PackagePath": "staticwebassets\\images\\logo.svg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.HOGNetwork.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.HOGNetwork.props",
+      "PackagePath": "build\\HOGNetwork.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.HOGNetwork.props",
+      "PackagePath": "buildMultiTargeting\\HOGNetwork.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.HOGNetwork.props",
+      "PackagePath": "buildTransitive\\HOGNetwork.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

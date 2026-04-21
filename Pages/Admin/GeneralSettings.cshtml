@@ -1,0 +1,32 @@
+@page
+@model HOGNetwork.Pages.Admin.GeneralSettingsModel
+@{
+    ViewData["Title"] = "General Settings";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>General Settings</h1>
+        <form method="post">
+            <label>Site Name</label>
+            <input asp-for="Settings.SiteName" />
+            <label>Logo URL</label>
+            <input asp-for="Settings.LogoUrl" />
+            <label>Wi-Fi Connect URL</label>
+            <input asp-for="Settings.WifiConnectUrl" />
+            <label>Contact Email</label>
+            <input asp-for="Settings.ContactEmail" />
+            <label>WhatsApp Phone</label>
+            <input asp-for="Settings.WhatsAppPhone" />
+            <label>Manual Notification Text</label>
+            <textarea asp-for="Settings.ManualNotificationText"></textarea>
+            <button class="button button-primary" type="submit">Save Settings</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

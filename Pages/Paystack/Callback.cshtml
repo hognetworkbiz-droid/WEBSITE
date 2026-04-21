@@ -1,0 +1,14 @@
+@page
+@model HOGNetwork.Pages.Paystack.CallbackModel
+@{
+    ViewData["Title"] = "Payment Callback";
+}
+<div class="page-shell">
+    <div class="content">
+        <div class="hero-panel">
+            <h1>Payment Status</h1>
+            <p>@Model.Message</p>
+            <p><a asp-page="/Index" class="button button-secondary">Return Home</a></p>
+        </div>
+    </div>
+</div>

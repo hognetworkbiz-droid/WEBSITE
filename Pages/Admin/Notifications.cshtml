@@ -1,0 +1,56 @@
+@page
+@model HOGNetwork.Pages.Admin.NotificationsModel
+@{
+    ViewData["Title"] = "Notifications";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Notifications</h1>
+        <form method="post">
+            <label>Title</label>
+            <input asp-for="NewNotification.Title" />
+            <label>Message</label>
+            <textarea asp-for="NewNotification.Message"></textarea>
+            <label>Active</label>
+            <input asp-for="NewNotification.IsActive" type="checkbox" />
+            <button class="button button-primary" type="submit">Save Notification</button>
+        </form>
+
+        <div class="table-card">
+            <h2>Admin Notifications</h2>
+            @if (Model.Notifications.Any())
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Notifications)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>@item.Message</td>
+                                <td>@(item.IsActive ? "Active" : "Inactive")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No notifications published yet.</p>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

@@ -1,0 +1,36 @@
+@page
+@model HOGNetwork.Pages.Admin.PaymentSettingsModel
+@{
+    ViewData["Title"] = "Payment Settings";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Payment Settings</h1>
+        <form method="post">
+            <label>WhatsApp Number</label>
+            <input asp-for="AdminSettings.WhatsAppPhone" />
+            <label>Paystack Public Key</label>
+            <input asp-for="Paystack.PublicKey" />
+            <label>Paystack Secret Key</label>
+            <input asp-for="Paystack.SecretKey" />
+            <label>Paystack Webhook Secret</label>
+            <input asp-for="Paystack.WebhookSecret" />
+            <label>Paystack Callback URL</label>
+            <input asp-for="Paystack.CallbackUrl" />
+            <label>Bank Name</label>
+            <input asp-for="AdminSettings.BankName" />
+            <label>Account Number</label>
+            <input asp-for="AdminSettings.AccountNumber" />
+            <label>Account Name</label>
+            <input asp-for="AdminSettings.AccountName" />
+            <button class="button button-primary" type="submit">Save Payment Settings</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert-box">@Model.Message</div>
+        }
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@page
+@model HOGNetwork.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<div class="admin-dashboard">
+    <div class="admin-sidebar">
+        @await Html.PartialAsync("~/Pages/Shared/_AdminMenu.cshtml")
+    </div>
+    <div class="admin-content">
+        <h1>Admin Dashboard</h1>
+        <div class="admin-summary-grid">
+            <div class="summary-card">
+                <h2>Data Plans</h2>
+                <p>@Model.DataPlanCount</p>
+            </div>
+            <div class="summary-card">
+                <h2>Vouchers</h2>
+                <p>@Model.VoucherCount</p>
+            </div>
+            <div class="summary-card">
+                <h2>Notifications</h2>
+                <p>@Model.NotificationCount</p>
+            </div>
+        </div>
+    </div>
+</div>

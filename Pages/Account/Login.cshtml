@@ -1,0 +1,25 @@
+@page
+@model HOGNetwork.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+<div class="auth-panel">
+    <h1>Sign In</h1>
+    <form method="post">
+        <label>Email</label>
+        <input asp-for="Input.Email" />
+        <label>Password</label>
+        <input asp-for="Input.Password" type="password" />
+        <button class="button button-primary" type="submit">Sign In</button>
+    </form>
+    <div class="external-login">
+        <p>Or sign in with Google</p>
+        <form method="post" asp-page-handler="ExternalLogin">
+            <button class="button button-secondary" type="submit">Continue with Google</button>
+        </form>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-box">@Model.ErrorMessage</div>
+    }
+</div>

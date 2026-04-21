@@ -1,0 +1,23 @@
+@page
+@model HOGNetwork.Pages.Payment.CheckoutModel
+@{
+    ViewData["Title"] = "Payment Checkout";
+}
+<div class="page-shell">
+    <div class="content">
+        <div class="hero-panel">
+            <h1>Link Debit Card / Pay with Card</h1>
+            <form method="post">
+                <label>Select Data Plan</label>
+                <select asp-for="SelectedPlanId" asp-items="Model.PlanOptions"></select>
+                <label>Email</label>
+                <input asp-for="Email" />
+                <button class="button button-primary" type="submit">Start Payment</button>
+            </form>
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert-box">@Model.Message</div>
+            }
+        </div>
+    </div>
+</div>
